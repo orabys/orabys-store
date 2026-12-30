@@ -229,3 +229,30 @@ h2 {
 .modal-close:hover {
   background-color: #383838;
 }
+.social-section {
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 20px;
+}
+
+.social-section p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.fb-btn {
+  display: inline-block;
+  background-color: #1877F2;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  transition: opacity 0.2s;
+}
+
+.fb-btn:hover {
+  opacity: 0.9;
+}
