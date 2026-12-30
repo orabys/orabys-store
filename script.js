@@ -135,6 +135,16 @@ function submitDirectOrder(event) {
   const cartTotalText = document.getElementById("cart-total").innerText;
   const confirmationBox = document.getElementById("order-confirmation");
 
+  const itemsDetails = cart.length
+    ? cart
+        .map(
+          (item, index) =>
+            `${index + 1}) ${item.name} - اللون: ${item.color} - المقاس: ${item.size} - ${item.price} جنيه`
+        )
+        .join(" | ")
+    : "السلة فارغة";
+
+  const fullCartSummary = `${itemsDetails} || ${cartTotalText}`;
   const orderNumber = "ORB-" + Math.floor(1000 + Math.random() * 9000);
 
   confirmationBox.innerHTML = `
@@ -144,6 +154,7 @@ function submitDirectOrder(event) {
     الهاتف: ${phone}<br>
     العنوان: ${address}<br>
     ${notes ? `ملاحظات: ${notes}<br>` : ""}
+    المنتجات: ${itemsDetails}<br>
     ملخص السلة: ${cartTotalText}
   `;
   confirmationBox.style.display = "block";
@@ -160,7 +171,7 @@ function submitDirectOrder(event) {
       phone,
       address,
       notes,
-      cartSummary: cartTotalText
+      cartSummary: fullCartSummary
     })
   }).catch((error) => {
     console.error("Error sending order:", error);
