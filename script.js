@@ -128,27 +128,36 @@ renderProducts();
 function submitDirectOrder(event) {
   event.preventDefault();
 
+  const confirmationBox = document.getElementById("order-confirmation");
+
+  if (!cart || cart.length === 0) {
+    confirmationBox.innerHTML = `
+      <strong>السلة فارغة!</strong><br>
+      من فضلك أضف منتجًا واحدًا على الأقل إلى السلة قبل تأكيد الطلب.
+    `;
+    confirmationBox.style.display = "block";
+    return;
+  }
+
   const name = document.getElementById("customer-name").value.trim();
   const phone = document.getElementById("customer-phone").value.trim();
   const address = document.getElementById("customer-address").value.trim();
   const notes = document.getElementById("customer-notes").value.trim();
   const cartTotalText = document.getElementById("cart-total").innerText;
-  const confirmationBox = document.getElementById("order-confirmation");
 
-  const itemsDetails = cart.length
-    ? cart
-        .map(
-          (item, index) =>
-            `${index + 1}) ${item.name} - اللون: ${item.color} - المقاس: ${item.size} - ${item.price} جنيه`
-        )
-        .join(" | ")
-    : "السلة فارغة";
+  const itemsDetails = cart
+    .map(
+      (item, index) =>
+        `${index + 1}) ${item.name} - اللون: ${item.color} - المقاس: ${item.size} - ${item.price} جنيه`
+    )
+    .join(" | ");
 
   const fullCartSummary = `${itemsDetails} || ${cartTotalText}`;
   const orderNumber = "ORB-" + Math.floor(1000 + Math.random() * 9000);
 
   confirmationBox.innerHTML = `
-    <strong>تم استلام طلبك بنجاح!</strong><br>
+    <strong>تم تأكيد طلبك بنجاح!</strong><br>
+    شكرًا لتسوقك من متجر orabys، تم تسجيل طلبك وجارٍ تجهيزه.<br>
     رقم الطلب: <strong>${orderNumber}</strong><br>
     الاسم: ${name}<br>
     الهاتف: ${phone}<br>
@@ -177,5 +186,7 @@ function submitDirectOrder(event) {
     console.error("Error sending order:", error);
   });
 
+  cart = [];
+  renderCart();
   document.getElementById("checkout-form").reset();
 }
