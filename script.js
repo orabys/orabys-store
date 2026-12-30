@@ -148,5 +148,23 @@ function submitDirectOrder(event) {
   `;
   confirmationBox.style.display = "block";
 
+  fetch("https://formspree.io/f/xnpvwela", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      orderNumber,
+      name,
+      phone,
+      address,
+      notes,
+      cartSummary: cartTotalText
+    })
+  }).catch((error) => {
+    console.error("Error sending order:", error);
+  });
+
   document.getElementById("checkout-form").reset();
 }
