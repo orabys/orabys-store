@@ -8,7 +8,6 @@ const products = [
   { id: 4, name: "هدوء", color: "أوف وايت", price: 450, image: "calm.jpeg" },
   { id: 5, name: "روح", color: "موف داكن", price: 450, image: "spirit.jpeg" }
 ];
-
 let cart = [];
 
 const productsList = document.getElementById("products-list");
