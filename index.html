@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر التيشيرتات — orabys</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">orabys</div>
+    <nav class="nav-links">
+      <a href="#products-section">القطع</a>
+      <a href="#cart-section">السلة</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="products-section">
+      <h2>كولكشن البداية</h2>
+      <div id="products-list" class="products-grid"></div>
+    </section>
+
+    <section id="cart-section" class="cart-box">
+      <h2>سلة الطلب</h2>
+      <p id="cart-total">عدد القطع: 0 | الحساب: 0 جنيه</p>
+      <div id="cart-items"></div>
+      <div class="cart-actions">
+        <button id="whatsapp-btn" type="button" onclick="sendToWhatsApp()">
+          إرسال الطلب / استفسار عبر واتساب
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="image-modal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-content">
+      <button type="button" class="modal-close" onclick="closeImageModal()" aria-label="إغلاق">&times;</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
