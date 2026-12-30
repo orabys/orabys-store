@@ -30,6 +30,25 @@
           إرسال الطلب / استفسار عبر واتساب
         </button>
       </div>
+    <form id="checkout-form" class="checkout-form" onsubmit="submitDirectOrder(event)">
+  <h3>إتمام الطلب مباشرة</h3>
+
+  <label for="customer-name">الاسم الكامل</label>
+  <input type="text" id="customer-name" required placeholder="اكتب اسمك" />
+
+  <label for="customer-phone">رقم الهاتف</label>
+  <input type="tel" id="customer-phone" required placeholder="01xxxxxxxxx" />
+
+  <label for="customer-address">العنوان / المحافظة</label>
+  <textarea id="customer-address" rows="2" required placeholder="المحافظة، المنطقة، العنوان بالتفصيل"></textarea>
+
+  <label for="customer-notes">ملاحظات (اختياري)</label>
+  <input type="text" id="customer-notes" placeholder="مثلاً: ميعاد مناسب للاستلام أو تفاصيل إضافية" />
+
+  <button type="submit" class="confirm-order-btn">تأكيد الطلب</button>
+</form>
+
+<div id="order-confirmation" class="order-confirmation" style="display: none;"></div>
     </section>
   </main>
 <section class="social-section">

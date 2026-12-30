@@ -8,6 +8,7 @@ const products = [
   { id: 4, name: "هدوء", color: "أوف وايت", price: 450, image: "calm.jpeg" },
   { id: 5, name: "روح", color: "موف داكن", price: 450, image: "spirit.jpeg" }
 ];
+
 let cart = [];
 
 const productsList = document.getElementById("products-list");
@@ -124,3 +125,28 @@ function sendToWhatsApp() {
 }
 
 renderProducts();
+function submitDirectOrder(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+  const notes = document.getElementById("customer-notes").value.trim();
+  const cartTotalText = document.getElementById("cart-total").innerText;
+  const confirmationBox = document.getElementById("order-confirmation");
+
+  const orderNumber = "ORB-" + Math.floor(1000 + Math.random() * 9000);
+
+  confirmationBox.innerHTML = `
+    <strong>تم استلام طلبك بنجاح!</strong><br>
+    رقم الطلب: <strong>${orderNumber}</strong><br>
+    الاسم: ${name}<br>
+    الهاتف: ${phone}<br>
+    العنوان: ${address}<br>
+    ${notes ? `ملاحظات: ${notes}<br>` : ""}
+    ملخص السلة: ${cartTotalText}
+  `;
+  confirmationBox.style.display = "block";
+
+  document.getElementById("checkout-form").reset();
+}
