@@ -2,11 +2,11 @@ const WHATSAPP_NUMBER = "201285571612";
 const SIZES = ["S", "M", "L", "XL"];
 
 const products = [
-  { id: 1, name: "شَغَف", color: "كحلي", price: 450, image: "images/شغف.jpeg" },
-  { id: 2, name: "حُبّ", color: "كريمي", price: 450, image: "images/حب.jpeg" },
-  { id: 3, name: "حُرّ", color: "أسود", price: 450, image: "images/حر.jpeg" },
-  { id: 4, name: "هُدوء", color: "أوف وايت", price: 450, image: "images/هدوء.jpeg" },
-  { id: 5, name: "رُوح", color: "موف داكن", price: 450, image: "images/روح.jpeg" }
+  { id: 1, name: "شغف", color: "كحلي", price: 450, image: "passion.jpeg" },
+  { id: 2, name: "حُبّ", color: "كريمي", price: 450, image: "love.jpeg" },
+  { id: 3, name: "حُرّ", color: "أسود", price: 450, image: "free.jpeg" },
+  { id: 4, name: "هدوء", color: "أوف وايت", price: 450, image: "calm.jpeg" },
+  { id: 5, name: "روح", color: "موف داكن", price: 450, image: "spirit.jpeg" }
 ];
 
 let cart = [];
